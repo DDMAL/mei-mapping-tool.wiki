@@ -1,4 +1,4 @@
-Welcome to the Cress wiki!
+# Welcome to the Cress wiki!
 
 Cress is an interactive MEI encoding mapping interface to organize neume classification for machine learning purposes. 
 

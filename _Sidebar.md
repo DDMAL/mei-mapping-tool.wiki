@@ -1,6 +1,6 @@
 * [[Home]]
 * Getting Started
     * [[Installation]]
-    * [[Developement]]
+    * [[Development]]
 * [[How to use Cress]]
 * [[FAQ]]

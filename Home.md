@@ -8,7 +8,7 @@ You can access the development version of the application by going to <http://13
 
 Information on how to use Cress and the collaboration features it provides is listed in [here](https://github.com/DDMAL/mei-mapping-tool/wiki/Home/_edit). 
 
-FAQ - Reporting an issue? Click [here](https://github.com/DDMAL/mei-mapping-tool/wiki/Home/_edit)!
+## <FAQ> - Reporting an issue? Click [here](https://github.com/DDMAL/mei-mapping-tool/wiki/Home/_edit)!
 
 
 

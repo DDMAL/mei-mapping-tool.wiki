@@ -4,3 +4,4 @@
     * [[Development]]
 * [[How to use Cress]]
 * [[FAQ]]
+* [[Reporting issues]]

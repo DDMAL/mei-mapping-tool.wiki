@@ -6,7 +6,7 @@
 
 3. If your issue has not been reported, you can create a new issue following these steps : 
 
-   * **What you were trying to do** : A lengthy description of what you were doing beforehand and what you were trying to accomplish in the application.
+   * **What you were trying to do** : A short description of what you were doing beforehand and what you were trying to accomplish in the application.
 
    * **Error messages** : If an error message came up, please add a screenshot of the message. Sometimes, the error could be happening with the view. In your browser, simply right click on the screen and press the console 
 button. The errors will show up as yellow for a warning and red for an error. 

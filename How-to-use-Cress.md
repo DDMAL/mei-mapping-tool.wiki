@@ -1,6 +1,4 @@
-# How to use Cress
-
-## Instructions
+# Instructions
 
 The mei-mapping-tool has 3 main parts : log-in, projects and classifier.
 

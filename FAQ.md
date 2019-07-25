@@ -1,5 +1,3 @@
-# FAQ
-
 ## How do I get to the classifier?
 
   You can either register with an email address and a password or go to the "continue as a public user page" to see all the projects already created and the neumes they contain. If you continue as a public user, you won't be able to edit the neumes, but you will be able to download the csv files. If you register, you will be able to create your own projects, see the other projects created and fork other projects as your own.

@@ -24,6 +24,12 @@ The home page of the header will redirect you to the projects page http://localh
 ### Edit image
 To add more images or delete previous images from the classifier, you can click on the `Edit images` button of the neume. A pop-up window with a view of the images and a dropzone to add images will appear. 
 
+### Upload
+You can upload a .xls, .csv or .xlsx file to the application by clicking on the upload button and submitting the file type before uploading it. The first column needs to be the column with the images titled imagesBinary. Even if a field is missing, all the columns should be added in the right order with the right names (imagesBinary, name, folio, description, classification, mei in this order). There should be no extra column added at the beginning or at the end of the document. You can upload with images or without images. 
+
+### Section
+You can create sections to group neumes that have similar qualities. On the edit drop-down menu, you can select the section button, give your section a name and the section will appear at the end of the classifier. You can add neumes directly to sections by dragging and dropping them. When you are satisfied with the neumes in the section, you can click the update button and the neume will automatically always stay on the section.
+
 ### Fork a project
 You can fork a project to your own account by clicking on the fork button of a project under the `other projects` section. This will create a new project in your repository titled `username/projectName` and you will be able to see and edit all the neumes of the project your forked. 
 

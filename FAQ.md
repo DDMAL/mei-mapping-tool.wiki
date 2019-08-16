@@ -9,3 +9,7 @@ To access the settings page, choose a project you are working on, click on your 
 ## Can I add collaborators to my projects?
 
 Yes you can! If you go to the profile page by clicking on your username in the navigation bar, you will see a tab titled "collaborators" and you can start giving editing permissions to users.
+
+## Can I upload excel project files to the classifier?
+
+You can upload .csv, .xlsx and .xls to the classifier by clicking on the upload button in the edit drop-down menu. You will need to upload your file following the model column names and order. You will see the neumes uploaded directly on the classifier with the mei encoding in the last column of the application.

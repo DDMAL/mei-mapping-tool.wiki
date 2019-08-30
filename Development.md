@@ -18,7 +18,7 @@ All of the images used in the application, whether it be the favicon or the back
 
 ## Routes
 
-The `routes` folder is divided in 3 parts : `neumes`, `projects` and `router`. The neumes route takes care of the get, post, put and delete methods of the neumes on the show page. The projects route has information about creating new projects and getting projects from the database. The router.js file has the remaining routes that take care of the user authentication, the about page and the csv/fork features of the application. Cress uses the MVC pattern where the routes are the controllers that interact with the model and simply render the views after completion. When making changes to the routes or the models, you can press `CTRL-C` in your bash to stop the process and `npm start` again to see the changes applied to the application. 
+The `routes` folder is divided in 3 parts : `neumes`, `projects` and `router`. The neumes route takes care of the get, post, put and delete methods of the neumes on the show page. The projects route has information about creating new projects and getting projects from the database. The router.js file has the remaining routes that take care of the user authentication, the about page and the csv/fork features of the application. Cress uses the MVC pattern where the routes are the controllers that interact with the model and simply render the views after completion. When making changes to the routes or the models, you can press `CTRL-C` in your bash to stop the process and `npm start` again to see the changes applied to the application. This is where you can find the routes for uploading files, forgot password and confirmation email sending with sendgrid.
 
 ## Views
 

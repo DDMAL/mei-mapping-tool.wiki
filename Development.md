@@ -22,20 +22,20 @@ The `routes` folder is divided in 3 parts : `neumes`, `projects` and `router`. T
 
 ### Error Logging
 
-Each of the route files has an error logging function at the top, which, when passed an error (and the current state of the execution through the 'res' parameter) will render the error and it's stack trace. It's important when changing or adding error logging to the route files that you always **return** the error or it's rendering, since continuing execution after trying to render an error will cause problems in express and will often cause the application to crash.
+Each of the route files has an error logging function at the top, which, when passed an error (and the current state of the execution through the `res` parameter) will render the error and its stack trace. It's important when changing or adding error logging to the route files that you always **return** the error or it's rendering, since continuing execution after trying to render an error will cause problems in express and will often cause the application to crash.
 
 Since you can't print to the console or easily debug the logic in the route files, the best way to add debug statements is to use `logger.error()` to print things, and to add the following snippet to `logger.js` while in development:
 
 `logger.add(new winston.transports.File({filename: 'test.log', level: 'error'}));`
 
-Then all of your print statements will get written to 'test.log'
+Then all of your print statements will get written to `test.log`
 
 
 ## Views
 
-Since many pages appear differently depending on whether you are logged in or not, many of the jade files contain if statements which read the render parameters to change the view of the page. For example, when you view a project you own you have the ability to edit it, while if you look at a project that you don't own you have the ability to fork it, and if you aren't logged in then you can only view projects.
+Since many pages appear differently depending on whether you are logged in or not, many of the jade files contain if statements which read the render parameters to change the view of the page. For example, when you view a project you own you have the ability to edit it, while if you look at a project that you don't own you have the ability to fork it, and if you aren't logged in then you can only view and download projects.
 
-There are also scripts that are called and run in the jade files, many of which have been moved into separate JavaScript files in '/public/javascripts/'. These scripts are included in the jade files, and called as helper functions. Passing the render parameters from the jade file to the external file can be tricky, so generally there is a script directly inside the jade files which creates new JavaScript parameters which are then passed to the external helper functions. In some cases (like initializing modals, or dynamic variable names) there is JavaScript executed directly inside the jade file.
+There are also scripts that are called and run in the jade files, many of which have been moved into separate JavaScript files in `/public/javascripts/`. These scripts are included in the jade files, and called as helper functions. Passing the render parameters from the jade file to the external file can be tricky, so generally there is a script directly inside the jade files which creates new JavaScript parameters which are then passed to the external helper functions. In some cases (like initializing modals, or dynamic variable names) there is JavaScript executed directly inside the jade file.
 
 
 ## App.js

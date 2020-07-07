@@ -18,11 +18,25 @@ All of the images used in the application, whether it be the favicon or the back
 
 ## Routes
 
-The `routes` folder is divided in 3 parts : `neumes`, `projects` and `router`. The neumes route takes care of the get, post, put and delete methods of the neumes on the show page. The projects route has information about creating new projects and getting projects from the database. The router.js file has the remaining routes that take care of the user authentication, the about page and the csv/fork features of the application. Cress uses the MVC pattern where the routes are the controllers that interact with the model and simply render the views after completion. When making changes to the routes or the models, you can press `CTRL-C` in your bash to stop the process and `npm start` again to see the changes applied to the application. This is where you can find the routes for uploading files, forgot password and confirmation email sending with sendgrid.
+The `routes` folder is divided in 3 parts : `neumes`, `projects` and `router`. The neumes route takes care of the get, post, put and delete methods of the neumes on the show page. The projects route has information about creating new projects and getting projects from the database. The router.js file has the remaining routes that take care of the user authentication, the about page, the ability to upload/download files, and the ability to fork projects. Cress uses the MVC pattern where the routes are the controllers that interact with the model and simply render the views after completion. When making changes to the routes or the models, you can press `CTRL-C` in your bash to stop the process and `npm start` again to see the changes applied to the application. This is where you can find the routes for uploading files, forgot password and confirmation email sending with sendgrid. It's also worth noting that not all of the routes, especially the `/neume` ones, have .get functions. This means that they are called but ultimately render another page. For example, `/neume/:id/edit` gets called when editing a neume, but redirects back to the project where the neume resides once the changes have been saved to the database.
+
+### Error Logging
+
+Each of the route files has an error logging function at the top, which, when passed an error (and the current state of the execution through the 'res' parameter) will render the error and it's stack trace. It's important when changing or adding error logging to the route files that you always **return** the error or it's rendering, since continuing execution after trying to render an error will cause problems in express and will often cause the application to crash.
+
+Since you can't print to the console or easily debug the logic in the route files, the best way to add debug statements is to use `logger.error()` to print things, and to add the following snippet to `logger.js` while in development:
+
+`logger.add(new winston.transports.File({filename: 'test.log', level: 'error'}));`
+
+Then all of your print statements will get written to 'test.log'
+
 
 ## Views
 
-The views are separated depending on whether you are a public user or if you logged-in and can edit the projects. If you accessed the app as a public user, you will see the views from the `neumes` folder. The `user.jade` page has information about how the projects are shown and the `show.jade` has information about how the neumes are shown to a public user. If you register or log-in to the application, you will see the views from the `projects` folder. The files that have not been added to a folder are used everywhere such as the reset.jade page and the forgot.jade page for when you forget your password. If you make changes to the view, you can simply reload the page to see your changes, without having to stop the process.
+Since many pages appear differently depending on whether you are logged in or not, many of the jade files contain if statements which read the render parameters to change the view of the page. For example, when you view a project you own you have the ability to edit it, while if you look at a project that you don't own you have the ability to fork it, and if you aren't logged in then you can only view projects.
+
+There are also scripts that are called and run in the jade files, many of which have been moved into separate JavaScript files in '/public/javascripts/'. These scripts are included in the jade files, and called as helper functions. Passing the render parameters from the jade file to the external file can be tricky, so generally there is a script directly inside the jade files which creates new JavaScript parameters which are then passed to the external helper functions. In some cases (like initializing modals, or dynamic variable names) there is JavaScript executed directly inside the jade file.
+
 
 ## App.js
 

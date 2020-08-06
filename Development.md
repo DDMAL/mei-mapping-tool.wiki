@@ -50,6 +50,20 @@ The forget password feature uses the `sendgrid` environment to send emails to us
 
 This file is updated automatically and has information on creating the server. You can change the port from where to access the app in this file. 
 
+## Database
+
+Cress uses mongodb as its database. To manipulate the database manually, you can access the mongodb command line by simply typing `mongo`. If you wanted to delete some test projects from the development or production server, you would do something like:
+
+```
+use mei-mapping-tool
+db.projects.deleteMany({'name': 'test'})
+db.neumes.deleteMany({'project': {$nin: db.projects.find().map(function(item){return item._id.str})}})
+```
+
+This snippet would delete projects with the name 'test', and delete all the neumes in the database which aren't part of any project currently in the database by extracting the project IDs from all the projects, and deleting all neumes whose project ID isn't in that list.
+
+You can see the mongo command line docs [here](https://docs.mongodb.com/manual/mongo/)
+
 ## Licenses
 
 Some of the licenses used in the application are listed under this folder. For more information on dependencies and modules used, you can see the `package.json` file.

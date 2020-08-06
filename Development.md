@@ -60,7 +60,7 @@ db.projects.deleteMany({'name': 'test'})
 db.neumes.deleteMany({'project': {$nin: db.projects.find().map(function(item){return item._id.str})}})
 ```
 
-This snippet would delete projects with the name 'test', and delete all the neumes in the database which aren't part of any project currently in the database by extracting the project IDs from all the projects, and deleting all neumes whose project ID isn't in that list.
+This snippet would delete projects with the name 'test', and delete all the neumes in the database which aren't part of any project currently in the database by extracting the project IDs from all the projects, and deleting all neumes whose project ID isn't in that list. Code to delete users or manipulate tables in the database in other ways would be similar.
 
 You can see the mongo command line docs [here](https://docs.mongodb.com/manual/mongo/)
 
